@@ -103,7 +103,7 @@
   "categories.web": "URL & HTTP",
   "categories.generate": "Generators & numbers",
   "tools.json-formatter.title": "JSON Formatter",
-  "tools.json-formatter.description": "Format, compact and safely validate JSON.",
+  "tools.json-formatter.description": "Format, compact, and validate JSON without rounding numbers.",
   "tools.json-escape.title": "JSON Escape",
   "tools.json-escape.description": "Escape strings and decode nested JSON one layer at a time.",
   "tools.json-diff.title": "JSON Diff",
