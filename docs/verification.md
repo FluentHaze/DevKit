@@ -103,3 +103,10 @@ pnpm build
 - Node 24、pnpm 8.10.5 冻结安装；文档一致性、Prettier、ESLint、类型检查、200 项单测与根路径生产构建通过。
 - Chromium 生产预览（中英文，390px / 1280px）：长整数、高精度小数、负零和指数在美化、压缩、树形预览、复制和下载中保持原文；重复键仍被拒绝。
 - 这是本地生产预览验证，未部署；未在 Safari、Firefox 或实体手机上复测。
+
+## 2026-12-24 Cloudflare 刷新失败修复
+
+- Mac Chrome 独立测试使用本地 HTTP 夹具模拟 Cloudflare `/index.html` → `/` 的 308 重定向。旧 Service Worker 首次访问成功、激活后刷新复现 `net::ERR_FAILED`；旧索引缓存的 `Response.redirected` 为真。
+- 修复后同一夹具首次访问、刷新、工具深链接及断网刷新通过；模拟旧缓存在线更新自动激活新版，保留 localStorage 设置，断网重新加载通过。
+- Node 24、pnpm 8.10.5 冻结安装；docs:check、全仓 Prettier、ESLint、类型检查、208 项单测、根路径及 /DevKit/ 子路径生产构建全部通过。两个本地生产构建分别在实际 Chrome 中首次访问、连续刷新 3 次、工具深链接、JSON 长整数处理和断网刷新通过。
+- 新缓存代际不删除旧缓存或用户设置；通常版本更新仍等待确认。线上自动部署与真实浏览器复验另行核实。未进行 Safari、Firefox 或实体移动设备测试。

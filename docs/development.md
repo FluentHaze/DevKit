@@ -103,3 +103,5 @@ VITE_BASE_PATH=/DevKit/ pnpm build
 现有 `.github/workflows/ci.yml` 执行检查；`pages.yml` 在 main 推送或手动触发时检查、构建、上传 Pages 产物并部署。本指南不代表授权推送或部署。修改 workflow 或产物不能替代实际远程验收。
 
 本地验收：构建 → preview → 在设置下载离线资源 → 等待完成 → 断网 → 直接进入新路由 → 运行示例与 Worker → 检查导出、恢复联网和更新。测试多标签、配额不足、缓存损坏等额外情形时逐项记录。
+
+Cloudflare Pages 会将 `index.html` 重定向到目录地址。Service Worker 导航缓存应使用规范目录 URL（`/` 或 `/DevKit/`），不能把重定向响应直接返回给导航请求。发布时至少测试首次打开、控制器激活后的刷新、工具深链接、断网刷新与旧缓存更新；缓存写入失败不应阻断联网访问。
