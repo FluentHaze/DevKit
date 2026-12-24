@@ -2,7 +2,7 @@ import { parseTree, type Node, type ParseError, printParseErrorCode } from 'json
 import { fail, type Result } from '@/lib/errors';
 import type { Params } from './schema';
 
-export function parseJson(input: string): unknown {
+function parseJsonTree(input: string, requireSafeNumbers: boolean): Node {
   const errors: ParseError[] = [];
   const tree = parseTree(input, errors, { allowTrailingComma: false, disallowComments: true });
   if (errors.length || !tree) {
@@ -22,7 +22,7 @@ export function parseJson(input: string): unknown {
         keys.add(key);
       }
     }
-    if (node.type === 'number') {
+    if (node.type === 'number' && requireSafeNumbers) {
       const value = Number(node.value);
       if (!Number.isFinite(value) || (Number.isInteger(value) && !Number.isSafeInteger(value)))
         fail('precision');
@@ -39,20 +39,57 @@ export function parseJson(input: string): unknown {
     node.children?.forEach(visit);
   }
   visit(tree);
+  return tree;
+}
+export function parseJson(input: string): unknown {
+  parseJsonTree(input, true);
   return JSON.parse(input) as unknown;
+}
+function formatJson(source: string, p: Params): string {
+  const tree = parseJsonTree(source, false);
+  // Validate strict JSON syntax without using the native parser's rounded values.
+  JSON.parse(source);
+  if (p.mode === 'validate') return source;
+  const indent =
+    p.mode === 'compact' ? '' : p.indent === 'tab' ? '\t' : ' '.repeat(Number(p.indent));
+  const chunks: string[] = [];
+  const literal = (node: Node) => source.slice(node.offset, node.offset + node.length);
+  const line = (depth: number) => {
+    if (indent) chunks.push('\n', indent.repeat(depth));
+  };
+  const write = (node: Node, depth: number) => {
+    if (node.type !== 'object' && node.type !== 'array') {
+      chunks.push(literal(node));
+      return;
+    }
+    const object = node.type === 'object';
+    chunks.push(object ? '{' : '[');
+    let entries = node.children ?? [];
+    if (object && p.sortKeys) {
+      entries = [...entries].sort((a, b) =>
+        String(a.children?.[0].value).localeCompare(String(b.children?.[0].value), 'en')
+      );
+    }
+    entries.forEach((entry, index) => {
+      if (index) chunks.push(',');
+      line(depth + 1);
+      if (object) {
+        const [key, value] = entry.children ?? [];
+        if (!key || !value) fail('json');
+        chunks.push(literal(key), indent ? ': ' : ':');
+        write(value, depth + 1);
+      } else {
+        write(entry, depth + 1);
+      }
+    });
+    if (entries.length) line(depth);
+    chunks.push(object ? '}' : ']');
+  };
+  write(tree, 0);
+  return chunks.join('');
 }
 export const stringify = (v: unknown, indent: number | string = 2) =>
   JSON.stringify(v, null, indent);
-export function sortObject(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(sortObject);
-  if (value !== null && typeof value === 'object')
-    return Object.fromEntries(
-      Object.entries(value)
-        .sort(([a], [b]) => a.localeCompare(b, 'en'))
-        .map(([k, v]) => [k, sortObject(v)])
-    );
-  return value;
-}
 export function jsonDiff(a: unknown, b: unknown, path = '$', identityKey = ''): unknown[] {
   if (Object.is(a, b)) return [];
   if (
@@ -271,17 +308,9 @@ export async function transformData(
       fail('csv', result.errors[0]?.message);
     return { text: stringify(result.data), extension: 'json' };
   }
+  if (id === 'json-formatter') return { text: formatJson(input, p), extension: 'json' };
   const value = parseJson(input);
   switch (id) {
-    case 'json-formatter':
-      if (p.mode === 'validate') return { text: input, extension: 'json' };
-      return {
-        text: stringify(
-          p.sortKeys ? sortObject(value) : value,
-          p.mode === 'compact' ? 0 : p.indent === 'tab' ? '\t' : Number(p.indent)
-        ),
-        extension: 'json',
-      };
     case 'json-diff':
       return {
         text: stringify(jsonDiff(value, parseJson(secondary), '$', String(p.identityKey ?? ''))),

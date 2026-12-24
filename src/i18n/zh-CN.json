@@ -103,7 +103,7 @@
   "categories.web": "URL 与接口",
   "categories.generate": "生成器与数值",
   "tools.json-formatter.title": "JSON 格式化",
-  "tools.json-formatter.description": "格式化、压缩和安全校验 JSON。",
+  "tools.json-formatter.description": "格式化、压缩和校验 JSON，保留长整数与小数的原始写法。",
   "tools.json-escape.title": "JSON 转义",
   "tools.json-escape.description": "转义字符串，逐层解析嵌套 JSON。",
   "tools.json-diff.title": "JSON 对比",

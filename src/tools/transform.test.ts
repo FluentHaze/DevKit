@@ -26,6 +26,38 @@ describe('lossless input boundaries', () => {
     expect(() => parseJson('{"a":1,}')).toThrow('json');
     expect(() => parseJson('//no\n{}')).toThrow('json');
   });
+  it('formats JSON without rounding numeric literals or rewriting string escapes', async () => {
+    const input = String.raw`{"id":9007199254740993,"n":[1.234567890123456789,-0,1E+400,1e-4000],"raw":"\u0061"}`;
+    const formatted = await run('json-formatter', input);
+    expect(formatted.text).toContain('"id": 9007199254740993');
+    expect(formatted.text).toContain('1.234567890123456789');
+    expect(formatted.text).toContain('    -0,');
+    expect(formatted.text).toContain('1E+400');
+    expect(formatted.text).toContain('1e-4000');
+    expect(formatted.text).toContain(String.raw`"raw": "\u0061"`);
+    expect((await run('json-formatter', formatted.text, { mode: 'compact' })).text).toBe(input);
+    expect((await run('json-formatter', formatted.text, { mode: 'validate' })).text).toBe(
+      formatted.text
+    );
+  });
+
+  it('sorts nested keys while preserving numbers, strings and empty containers', async () => {
+    const input = String.raw`{"z":{"b":9223372036854775807,"a":[]},"a":["[, {",{},-0]}`;
+    expect((await run('json-formatter', input, { mode: 'compact', sortKeys: true })).text).toBe(
+      String.raw`{"a":["[, {",{},-0],"z":{"a":[],"b":9223372036854775807}}`
+    );
+    expect((await run('json-formatter', '{"n":1e10}', { indent: 'tab' })).text).toBe(
+      '{\n\t"n": 1e10\n}'
+    );
+  });
+
+  it('preserves strict syntax and duplicate-key checks in the formatter', async () => {
+    await expect(run('json-formatter', '{"n":1,}')).rejects.toThrow('json');
+    await expect(run('json-formatter', '// comment\n{}')).rejects.toThrow('json');
+    await expect(run('json-formatter', '{"n":9007199254740993,"n":0}')).rejects.toThrow(
+      'duplicate'
+    );
+  });
   it('distinguishes missing, null, type changes and array positions', () => {
     expect(
       jsonDiff({ a: null, b: 1, c: [1, 2] }, { a: undefined, b: '1', c: [2, 1] })

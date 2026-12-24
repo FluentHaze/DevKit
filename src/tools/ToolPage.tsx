@@ -1,4 +1,5 @@
 import { Select } from '@/components/Select';
+import { parseTree, type Node as JsonNode } from 'jsonc-parser';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -1002,7 +1003,7 @@ export default function ToolPage({
               className="rounded-lg border border-border bg-surface p-3 text-xs"
             >
               <summary>{t('common.preview')}</summary>
-              {folded && <JsonTree value={safeParse(draft.result.text)} />}
+              {folded && <JsonTree source={draft.result.text} />}
             </details>
           )}
           {tool.id === 'json-escape' && (
@@ -1090,33 +1091,37 @@ export default function ToolPage({
     </div>
   );
 }
-function safeParse(text: string): unknown {
-  try {
-    return JSON.parse(text) as unknown;
-  } catch {
-    return text;
-  }
+function JsonTree({ source }: { source: string }) {
+  const tree = parseTree(source);
+  if (!tree) return null;
+  return <JsonTreeNode node={tree} source={source} />;
 }
-function JsonTree({ value }: { value: unknown }) {
-  if (value === null || typeof value !== 'object')
-    return <code className="break-all">{JSON.stringify(value)}</code>;
+
+function JsonTreeNode({ node, source }: { node: JsonNode; source: string }) {
+  const literal = (part: JsonNode) => source.slice(part.offset, part.offset + part.length);
+  if (node.type !== 'object' && node.type !== 'array')
+    return <code className="break-all">{literal(node)}</code>;
   return (
     <div className="ps-4 font-mono">
-      {Object.entries(value).map(([key, v]) =>
-        typeof v === 'object' && v !== null ? (
-          <details key={key}>
+      {(node.children ?? []).map((entry, index) => {
+        const [property, value] =
+          node.type === 'object' ? (entry.children ?? []) : [undefined, entry];
+        if (!value) return null;
+        const key = property ? literal(property) : JSON.stringify(String(index));
+        return value.type === 'object' || value.type === 'array' ? (
+          <details key={entry.offset}>
             <summary>
-              {JSON.stringify(key)} {Array.isArray(v) ? `[${v.length}]` : '{…}'}
+              {key} {value.type === 'array' ? `[${value.children?.length ?? 0}]` : '{…}'}
             </summary>
-            <JsonTree value={v} />
+            <JsonTreeNode node={value} source={source} />
           </details>
         ) : (
-          <div key={key}>
-            <span className="text-accent">{JSON.stringify(key)}</span>:{' '}
-            <code>{JSON.stringify(v)}</code>
+          <div key={entry.offset}>
+            <span className="text-accent">{key}</span>:{' '}
+            <code className="break-all">{literal(value)}</code>
           </div>
-        )
-      )}
+        );
+      })}
     </div>
   );
 }
