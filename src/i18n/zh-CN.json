@@ -732,5 +732,17 @@
   "options.regex": "正则替换",
   "categories.media": "图片与音视频",
   "categories.files": "文件与文档",
-  "categories.life": "生活与决策"
+  "categories.life": "生活与决策",
+  "kit.categories": "工具分类",
+  "kit.title": "开发工具箱",
+  "kit.cards": "卡片视图",
+  "kit.launcher": "启动台",
+  "kit.results": "搜索结果",
+  "kit.hint": "搜索工具名称或用途",
+  "kit.view": "展示方式",
+  "kit.reset": "查看全部工具",
+  "kit.command": "打开全局搜索",
+  "kit.top": "回到顶部",
+  "kit.global": "搜索所有工具",
+  "kit.search": "在{scope}中搜索"
 }

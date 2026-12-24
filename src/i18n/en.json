@@ -732,5 +732,17 @@
   "options.regex": "Regex replacement",
   "categories.media": "Images & Media",
   "categories.files": "Files & Documents",
-  "categories.life": "Everyday & Decisions"
+  "categories.life": "Everyday & Decisions",
+  "kit.categories": "Categories",
+  "kit.title": "Developer toolkit",
+  "kit.cards": "Card view",
+  "kit.launcher": "Launchpad",
+  "kit.results": "Search results",
+  "kit.hint": "Search tools or tasks",
+  "kit.view": "View mode",
+  "kit.reset": "Show all tools",
+  "kit.command": "Open command palette",
+  "kit.top": "Back to top",
+  "kit.global": "Search all tools",
+  "kit.search": "Search in {scope}"
 }

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './dashboard.css';
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 @theme inline {
   --breakpoint-desktop: 75rem;
@@ -9,7 +10,7 @@
   --color-secondary: var(--dk-secondary);
   --color-border: var(--dk-border);
   --color-accent: var(--dk-accent);
-  --color-accent-solid: #0066cc;
+  --color-accent-solid: #6043de;
   --color-on-accent: #ffffff;
   --color-accent-subtle: var(--dk-accent-subtle);
   --color-success: var(--dk-success);
@@ -18,34 +19,34 @@
   --font-sans:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --radius-panel: 12px;
-  --shadow-card: 0 2px 8px #00000005;
+  --radius-panel: 16px;
+  --shadow-card: 0 2px 8px #23184d06;
   --shadow-overlay: 0 16px 48px #00000029;
 }
 :root {
   color-scheme: light;
-  --dk-background: #f5f5f7;
+  --dk-background: #f7f8fc;
   --dk-surface: #ffffff;
   --dk-muted: #f0f1f4;
-  --dk-primary: #1d1d1f;
-  --dk-secondary: #62626a;
-  --dk-border: #dadce3;
-  --dk-accent: #0066cc;
-  --dk-accent-subtle: #e7f0ff;
+  --dk-primary: #181a32;
+  --dk-secondary: #626881;
+  --dk-border: #e3e5ef;
+  --dk-accent: #6043de;
+  --dk-accent-subtle: #efecff;
   --dk-success: #16743b;
   --dk-danger: #b42318;
   --dk-warning: #8a5800;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --dk-background: #111113;
-  --dk-surface: #1c1c1e;
-  --dk-muted: #262629;
-  --dk-primary: #f5f5f7;
-  --dk-secondary: #aeaeb6;
-  --dk-border: #3a3a40;
-  --dk-accent: #64acff;
-  --dk-accent-subtle: #17324f;
+  --dk-background: #10111b;
+  --dk-surface: #191b29;
+  --dk-muted: #232638;
+  --dk-primary: #f7f8fc;
+  --dk-secondary: #b0b4c9;
+  --dk-border: #303449;
+  --dk-accent: #b6a6ff;
+  --dk-accent-subtle: #302854;
   --dk-success: #71d49a;
   --dk-danger: #ff958a;
   --dk-warning: #f3c76a;

@@ -1,6 +1,6 @@
 # 代码架构与开发规范
 
-更新：2026-10-29。本文件描述实际代码结构及后续扩展约定，不再使用初始化前的建议目录。新增工具流程见[开发指南](development.md)。
+更新：2026-12-24。本文件描述实际代码结构及后续扩展约定，不再使用初始化前的建议目录。新增工具流程见[开发指南](development.md)。
 
 ## 当前技术栈与目录
 
@@ -9,6 +9,9 @@ React + TypeScript strict + Vite，Tailwind CSS 和语义主题变量。编辑�
 ```text
 src/
   app/App.tsx                 # 导航、搜索、语言、主题、收藏、离线设置
+  app/Dashboard.tsx           # 工作台搜索、分组、卡片与启动台视图
+  app/catalog.ts              # 工作台与全局搜索共享的静态元数据索引、匹配和排序
+  styles/dashboard.css        # 工作台布局、分类配色及减少动态效果适配
   app/context.ts              # 工具页需要的共享上下文类型
   components/                 # Editor、Select、Button、图标、错误边界
   tools/metadata.json         # 工具 ID、slug、分类、排序、别名、示例

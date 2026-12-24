@@ -2,6 +2,10 @@
 
 核对日期：2026-10-29。版本、许可证和仓库地址读取自当前安装包元数据；约束在 package.json，精确解析在 pnpm-lock.yaml。本表是当前快照，不宣称上游最新，也不替代完整传递依赖许可证审计。
 
+## 工作台引入的组件源码（2026-12-24）
+
+[React Bits](https://github.com/DavidHDev/react-bits) 的 [Magnet](https://github.com/DavidHDev/react-bits/blob/4c8848811a1add254042c81babee510492d962b2/src/ts-default/Animations/Magnet/Magnet.tsx) 用于首屏键帽吸附，按触屏和系统动态效果偏好降级。[SpotlightCard](https://github.com/DavidHDev/react-bits/blob/c83b5e7e026f003af33ff9ebc3d93afb5c86ad22/src/ts-default/Components/SpotlightCard/SpotlightCard.tsx) 只保留当前卡片的光标坐标更新，分类配色与光晕使用 CSS。两者随应用打包，使用浏览器事件和本地资源，不依赖 CDN 或额外 npm 包。版权归 David Haz，采用 MIT + Commons Clause，随站点分发[许可全文](../public/react-bits-license.txt)。
+
 ## 运行时依赖
 
 | 包                      | 安装版本 | 许可证                  | 用途 / 官方仓库                                                                                        |
