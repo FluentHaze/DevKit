@@ -121,7 +121,8 @@ export async function processFiles(
             data.push(
               Array.from({ length: sheet.columnCount }, (_, i) => {
                 const cell = row.getCell(i + 1);
-                return cell.type === ExcelJS.ValueType.Formula ? (cell.result ?? '') : cell.text;
+                if (cell.type === ExcelJS.ValueType.Formula) return cell.result ?? '';
+                return cell.type === ExcelJS.ValueType.Number ? cell.value : cell.text;
               })
             )
           );
@@ -131,7 +132,11 @@ export async function processFiles(
           if (parsed.errors.length) fail('csv');
           data = parsed.data;
         }
-        if (grid.length && JSON.stringify(grid[0]) !== JSON.stringify(data[0])) fail('invalid');
+        if (
+          grid.length &&
+          (!data[0] || JSON.stringify(grid[0].map(String)) !== JSON.stringify(data[0].map(String)))
+        )
+          fail('invalid');
         grid.push(...(grid.length ? data.slice(1) : data));
       }
     } else {
@@ -181,7 +186,12 @@ export async function processFiles(
       const s = typeof v === 'object' ? JSON.stringify(v) : String(v ?? '');
       return /^[\s]*[=+\-@\t\r]/.test(s) ? `'${s}` : s;
     };
-    const projected = [selected.map(safe), ...data.map((row) => indexes.map((i) => safe(row[i])))];
+    // 原始数值保留数值类型；文本即使看起来像数值也不强制转换。
+    const outputCell = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : safe(v));
+    const projected = [
+      selected.map(safe),
+      ...data.map((row) => indexes.map((i) => outputCell(row[i]))),
+    ];
     const chunk = integer(p.chunk, 0, 10000) || Math.max(1, data.length);
     const artifacts: Artifact[] = [];
     for (let at = 1; at < projected.length || (at === 1 && projected.length === 1); at += chunk) {

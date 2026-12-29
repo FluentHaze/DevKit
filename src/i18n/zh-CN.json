@@ -495,7 +495,7 @@
   "workbench.help.websocket": "仅点击连接后与填写的服务器通信；HTTPS 页面使用 wss。浏览器不能自定义握手 Headers，受服务器来源策略限制。日志只留在内存，最多 200 条；切页断开。",
   "tools.spreadsheet.title": "Excel / CSV 工作台",
   "tools.spreadsheet.description": "打开 XLSX/CSV 或输入 JSON 对象数组，支持多文件按相同表头合并、去重、列选择、包含筛选、拆分导出。",
-  "workbench.help.spreadsheet": "打开 XLSX/CSV 或输入 JSON 对象数组，支持多文件按相同表头合并、去重、列选择、包含筛选、拆分导出。XLSX 公式只读取缓存结果；不保留样式或宏。最多 10000 行、200 列，导出表格对公式字符加单引号。",
+  "workbench.help.spreadsheet": "打开 XLSX/CSV 或输入 JSON 对象数组，支持多文件按相同表头合并、去重、列选择、包含筛选、拆分导出。XLSX 公式只读取缓存结果；不保留样式或宏。保留 XLSX/JSON 数值类型，CSV 文本不自动转数字；去重区分数值与文本。最多 10000 行、200 列，导出表格对疑似公式的文本加单引号。",
   "tools.sql-tools.title": "SQL 数据工具",
   "tools.sql-tools.description": "JSON 转 INSERT 使用标准双引号标识符和字符串转义。",
   "workbench.help.sql-tools": "JSON 转 INSERT 使用标准双引号标识符和字符串转义；简单 CREATE TABLE 转类型；问号参数填充跳过 SQL 引号与注释，只用于查看。DDL 不支持表级约束与复杂方言，不连接数据库。",

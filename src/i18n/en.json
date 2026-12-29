@@ -495,7 +495,7 @@
   "workbench.help.websocket": "Connects to the entered server only after you click Connect. HTTPS requires wss. Browsers cannot set arbitrary handshake headers; server origin policies apply. Logs stay in memory, capped at 200; navigation disconnects.",
   "tools.spreadsheet.title": "Excel / CSV Workbench",
   "tools.spreadsheet.description": "Open XLSX/CSV or enter a JSON object array.",
-  "workbench.help.spreadsheet": "Open XLSX/CSV or enter a JSON object array. Merge matching headers, deduplicate, select columns, filter by substring and split exports. Cached formula results only; no styles/macros preserved. Up to 10,000 rows / 200 columns. Spreadsheet exports prefix formula-like strings with an apostrophe.",
+  "workbench.help.spreadsheet": "Open XLSX/CSV or enter a JSON object array. Merge matching headers, deduplicate, select columns, filter by substring and split exports. Cached formula results only; no styles/macros preserved. XLSX/JSON numbers retain their numeric type; CSV text stays text. Deduplication distinguishes numbers and text. Up to 10,000 rows / 200 columns. Spreadsheet exports prefix formula-like strings with an apostrophe.",
   "tools.sql-tools.title": "SQL Data Tools",
   "tools.sql-tools.description": "Generate INSERT from JSON using standard quoted identifiers, derive types from simple CREATE TABLE, or display positional parameter substitution outside quotes/comments.",
   "workbench.help.sql-tools": "Generate INSERT from JSON using standard quoted identifiers, derive types from simple CREATE TABLE, or display positional parameter substitution outside quotes/comments. DDL excludes table constraints and complex dialects. No database connections; use parameterized queries in applications.",
