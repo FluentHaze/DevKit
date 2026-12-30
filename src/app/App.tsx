@@ -223,11 +223,14 @@ export default function App() {
         setCacheMessage('common.cacheStatus');
       } else {
         await navigator.serviceWorker.ready;
+        const controller = navigator.serviceWorker.controller;
+        if (!controller) throw Error();
         const response = await fetch(sitePath('offline-manifest.json'));
         if (!response.ok) throw Error();
         const manifest: { version: string; files: string[] } = await response.json();
         const cache = await caches.open(`${cachePrefix}${manifest.version}`);
         await cache.addAll(manifest.files);
+        if (navigator.serviceWorker.controller !== controller) throw Error();
         setCacheMessage('common.offlineReady');
       }
     } catch {
